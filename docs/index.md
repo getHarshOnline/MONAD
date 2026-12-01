@@ -6,17 +6,21 @@ Use the Rust kernel to compare finite observation laws from a local checkout. Us
 
 ## MONAD has three surfaces
 
-Lean owns the formal definitions and proofs. Each mathematical module has a matching TeX chapter, so the paper explains the same objects and results. The Rust kernel represents only part of a finite observer model. Its type names and operations need the interpretation in [the kernel guide](kernel.md#what-the-kernel-types-establish).
+Lean owns the formal definitions and proofs. Each mathematical module has a matching TeX chapter, so the paper explains the same objects and results. The Rust kernel represents only part of a finite observer model. Read [the kernel guide](kernel.md#what-the-kernel-types-establish) for what its type names and operations establish.
 
 MONAD runs in a caller’s process. There is no daemon, CLI or service to start.
 
-## The mathematics is partly proved and nothing is published
+<a id="the-mathematics-is-partly-proved-and-nothing-is-published"></a>
 
-The Lean library and paper share 42 mathematical modules. The correspondence checker links 82 displayed proofs to Lean declarations. The [coverage register](../formal/coverage.toml) lists open work on coding and local testing, quantum correspondence and review of the paper's statements. Private calibration and further proving are paused.
+## Read the paper and the proofs
+
+[Download the released paper](https://github.com/getHarshOnline/MONAD/releases/download/v0.1.0/MONAD.pdf) or open the [Lean library guide](../formal/README.md).
+
+The Lean library and paper share 42 mathematical modules. The correspondence checker links 82 displayed proofs to Lean declarations. The [coverage register](../formal/coverage.toml) tracks the open proof and review work.
 
 > [!IMPORTANT]
 >
-> **Build from a source checkout.** No package is published. The Lean library and paper are in `formal/` and `paper/`, and the wider SDKs and integrations are designs with no implementation. The instructions below assume access to a local checkout.
+> **Build from a source checkout.** Use the Rust crate directly from `kernel/`. The Lean library and paper build from `formal/` and `paper/`. The wider SDKs and integrations are designs.
 
 ## Read these pages next
 
@@ -60,4 +64,4 @@ The [repository overview](../README.md) explains the dependency direction and li
 
 The [library design](library-design.md) explains the planned language interfaces, shared scene records and acceleration, and what must exist before they are implemented.
 
-Maintainers use `docs/stage-checks.md` in the source checkout to distinguish resolved dependencies from mathematical correspondence when a Causality candidate uses MONAD.
+Maintainers follow `docs/stage-checks.md` in the source checkout when a Causality candidate uses MONAD. It lists what to record for each connection between the repositories, and separates resolved dependencies from mathematical correspondence.

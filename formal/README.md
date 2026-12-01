@@ -110,7 +110,7 @@ These are reader-facing aliases of Lean-owned definitions, not a second definiti
 
 ### Approximation and simulation
 
-The approximation branch owns its probability/Markov interfaces, not a surrogate finite test metric. Its `δ_sim` is distinct from the observer profile's record-error tolerance, exact extension defect, decision regret, recovery error and repair cost. The chosen simulator is independent of the unknown parameter. Infimum-based risk transfer keeps an explicit positive tolerance; it does not assert an attained best simulator. The forward bound does not prove the converse randomization theorem or resource feasibility.
+The approximation branch owns its probability/Markov interfaces on general measurable spaces. Its `δ_sim` is distinct from the observer profile's record-error tolerance, exact extension defect, decision regret, recovery error and repair cost. The chosen simulator is independent of the unknown parameter. Infimum-based risk transfer keeps an explicit positive tolerance; it does not assert an attained best simulator. The forward bound does not prove the converse randomization theorem or resource feasibility.
 
 ### Information and channel capacity
 
@@ -118,7 +118,7 @@ The information branch reuses the same Markov-channel interface. Its KL and mutu
 
 ### Binary testing
 
-Binary testing uses mathlib's Bayes risk, an infimum over all Markov decision kernels, rather than defining optimality by the overlap formula. Its finite bound keeps the prior factor and derives repetition from product probability laws. Zero masses are allowed. Chernoff information uses the extended logarithm and an open exponent interval: disjoint supports give infinity, not the finite value produced by applying `Real.log` at zero. Coefficient bounds, identical-law and disjoint-support cases are proved. The full finite-alphabet asymptotic equality now follows from a matching lower bound and a logarithmic squeeze. The continuous common-support partition has endpoint values `Q(S)` and `P(S)`, not necessarily one. Its attained minimum equals the original open-interval infimum. Directional optimality, rather than an assumed zero-mean tilt, handles boundary minimizers. The typical-set bound uses the actual product measure and an explicit variance budget. The limit requires both priors positive and fixed; no equal-prior or positive-point-mass restriction is imposed. Repeated-use coding and local-testing regularity remain separate obligations; this finite-alphabet proof is not a theorem for arbitrary observation spaces or sample-dependent priors.
+Binary testing uses mathlib's Bayes risk, an infimum over all Markov decision kernels, rather than defining optimality by the overlap formula. Its finite bound keeps the prior factor and derives repetition from product probability laws. Zero masses are allowed. Chernoff information uses the extended logarithm and an open exponent interval: disjoint supports give infinity, not the finite value produced by applying `Real.log` at zero. Coefficient bounds, identical-law and disjoint-support cases are proved. The full finite-alphabet asymptotic equality follows from a matching lower bound and a logarithmic squeeze. The continuous common-support partition has endpoint values `Q(S)` and `P(S)`, not necessarily one. Its attained minimum equals the original open-interval infimum. Directional optimality, rather than an assumed zero-mean tilt, handles boundary minimizers. The typical-set bound uses the actual product measure and an explicit variance budget. The limit requires both priors positive and fixed; no equal-prior or positive-point-mass restriction is imposed. Repeated-use coding and local-testing regularity remain separate obligations; this finite-alphabet proof is not a theorem for arbitrary observation spaces or sample-dependent priors.
 
 ### Conditional laws and moving support
 
@@ -126,7 +126,7 @@ The separate `Conditional` child has no finite-alphabet assumption. A measurable
 
 ### Hellinger distance and regularity
 
-The Hellinger branch uses an arbitrary common reference measure, not a finite alphabet. Nonnegative unit L² elements construct probability laws, and equal laws have equal roots in that L² space. Its half-squared-norm convention gives `H² = 1 - ρ`. The `Variation` child derives the density formula from the existing test/event TV definition and proves `H² ≤ TV` and `TV² ≤ H²(2-H²)`. There is no second operational distance. The `Regularity` child owns scalar root differentiation: normalization implies `⟨r,v⟩ = 0`, while Hellinger squared has coefficient `‖v‖₂²/2`. The actual bounded product `L² × L² → L¹` gives density derivative `2rv` and TV coefficient `‖rv‖₁`. No pointwise derivative is substituted for norm differentiability. These are single-observation, scalar-parameter results; product-law local testing, score/Fisher correspondence, LAN and KL expansion/failure claims are separate outstanding work. The common measure is fixed throughout these statements.
+The Hellinger branch uses an arbitrary common reference measure, not a finite alphabet. Nonnegative unit L² elements construct probability laws, and equal laws have equal roots in that L² space. Its half-squared-norm convention gives `H² = 1 - ρ`. The `Variation` child derives the density formula from the existing test/event TV definition, so the branch keeps a single operational distance. It proves `H² ≤ TV` and `TV² ≤ H²(2-H²)`. The `Regularity` child owns scalar root differentiation: normalization implies `⟨r,v⟩ = 0`, while Hellinger squared has coefficient `‖v‖₂²/2`. The actual bounded product `L² × L² → L¹` gives density derivative `2rv` and TV coefficient `‖rv‖₁`. No pointwise derivative is substituted for norm differentiability. These are single-observation, scalar-parameter results; product-law local testing, score/Fisher correspondence, LAN and KL expansion/failure claims are separate outstanding work. The common measure is fixed throughout these statements.
 
 ## Encoding notes
 
@@ -144,13 +144,13 @@ A refactor moves ownership, not just text. Remove the old implementation or repl
 
 Calibration and further proving are paused. [`coverage.toml`](coverage.toml) lists the open work on coding and local testing, quantum correspondence and review of the paper's statements. Every result used in a paper proof needs a proof in that module or a reference to the Lean declaration with the required hypotheses.
 
-No `sorry`, assumed conclusion, custom axiom or unsafe proof substitute is acceptable. The axiom audit permits only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. Passing the paper build or the Lean build alone does not establish full correspondence or Rust implementation parity.
+No `sorry`, assumed conclusion, custom axiom or unsafe proof substitute is acceptable. The axiom audit permits only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. Full correspondence and Rust implementation parity each need the separate reviews described under [Organization and parity](#organization-and-parity) and [Kernel references](#kernel-references).
 
 ## Kernel references
 
 Each public type in `kernel/src/` carries one rustdoc `Lean: ` line: a fully qualified declaration in backticks, or `none.` followed by the missing correspondence. Fields and associated methods use that type's reference and qualifications. The checker rejects absent or malformed lines and resolves all named declarations through the same Lean existence and axiom audit as the paper bindings.
 
-A reference identifies the mathematical definition or result to compare. It does not prove that the Rust type implements it: an event identifier still needs a predicate, an intervention still needs its allowed transformation, the resource comparison does not prove protocol inclusion, and a finite grid is not a continuous optimiser. Types without a counterpart keep that gap explicit. The public-API tests in `kernel/tests/` exercise numeric behaviour separately; the whole-paper and formal/kernel correspondence review remains open.
+A reference identifies the mathematical definition or result to compare. It does not prove that the Rust type implements it: an event identifier still needs a predicate, an intervention still needs its allowed transformation, the resource comparison does not prove protocol inclusion, and a finite grid is not a continuous optimiser. Types without a counterpart keep that gap explicit. The public-API tests in `kernel/tests/` exercise numeric behaviour separately; the whole-paper and formal/kernel correspondence review has not been done yet.
 
 ## Build
 
@@ -172,9 +172,9 @@ Strict mode fails while any source-declared obligation remains open. The partial
 
 Place a standalone `% monad-open: id` comment beside a claim whose proof or review is unfinished; a whole-paper review belongs in the master document. Its `id` refers to one `[[open]]` entry in `coverage.toml`, which owns the scope description. One obligation may cover several source passages. The checker rejects missing or extra entries, duplicate IDs, malformed markers and an unreadable or invalid register. Emptying the register while source markers remain therefore fails in both modes. Close the markers and their entry together only after the proof or review is complete.
 
-These comments stay out of the rendered paper. They record identified work; the checker cannot infer every missing hypothesis or unproved assertion from prose. Neither a matching register nor resolved Lean declarations substitute for comparing the paper’s exact statement with Lean.
+These comments stay out of the rendered paper. They record the work someone has identified, since the checker cannot find every missing hypothesis or unproved assertion in prose; as [Organization and parity](#organization-and-parity) says, a matching register and resolved Lean declarations still leave the paper’s exact statement to be compared with Lean.
 
-The checker has regression tests, run from this directory with `python3 -m unittest -v test_correspondence`. These test the gate's behavior, not the mathematical truth of a paper statement.
+The checker has regression tests, run from this directory with `python3 -m unittest -v test_correspondence`. These test the checker itself.
 
 ## Editor verification
 
@@ -186,4 +186,4 @@ If the server started before setup, restart the project server after installing 
 
 :::
 
-Select Python 3.11 or later for the correspondence helper; it uses the standard-library `tomllib` module. Keep editor diagnostics enabled. A clean file does not establish whole-paper coverage.
+Select Python 3.11 or later for the correspondence helper; it uses the standard-library `tomllib` module. Keep editor diagnostics enabled.

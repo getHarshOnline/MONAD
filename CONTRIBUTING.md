@@ -1,6 +1,6 @@
 # Contributing to MONAD
 
-Contributors will propose changes to this repository after accepting the contributor agreement below, and each change is held to the engineering standard that follows. MONAD is not accepting outside contributions yet: the agreement and its acceptance mechanism need legal review before public contribution intake opens.
+MONAD is not open to outside contributions yet: the contributor agreement and the way to accept it need legal review first. Once it opens, a contributor accepts that agreement before proposing a change, and each change is held to the engineering standard below.
 
 ## Contribution rights
 
@@ -13,7 +13,7 @@ A Developer Certificate of Origin is not a substitute for this agreement. Accept
 
 ## Engineering standard
 
-A contribution must preserve the repository's existing ownership boundaries and describe only what exists. Build and check it as [the getting-started guide](docs/getting-started.md) and [AGENTS.md](AGENTS.md) describe: Lean owns the definitions and proofs, and the paper and the Rust kernel follow them. Preserve third-party provenance and applicable notices.
+A contribution must preserve the repository's existing ownership boundaries and describe only what exists. Build and check it as [the getting-started guide](docs/getting-started.md) and [AGENTS.md](AGENTS.md) describe: Lean owns the definitions and proofs, and the paper and the Rust kernel follow them. Keep the record of where third-party material came from, together with its applicable notices.
 
 ## Attribution
 

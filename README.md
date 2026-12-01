@@ -22,7 +22,7 @@ For mathematical understanding, [Descriptions and repair](https://causality.in/m
 
 For a local source checkout, [Getting started](docs/getting-started.md) owns the toolchain prerequisites and build commands. [The kernel](docs/kernel.md#a-first-rust-call) carries a Rust consumer through a finite-distribution calculation. [Working on the mathematics](docs/mathematics.md#read-a-preservation-claim-in-lean) translates the product example into the existing Lean definitions and explains the quotient and obstruction hypotheses. The Lean library and the paper are in `formal/` and `paper/`, and their instructions are in [the formal guide](formal/README.md).
 
-Changes to the mathematics, paper or kernel require the full checks in that setup guide. A passing Lean build checks formal proofs; the correspondence checker links paper proofs to declarations and separately refuses full coverage while obligations remain. Neither check establishes that an executable consumer implements the entire mathematics.
+Changes to the mathematics, paper or kernel require the full checks in that setup guide. A passing Lean build checks the formal proofs, and the correspondence checker links the paper's proofs to their Lean declarations and refuses full coverage while obligations are open. Neither check shows that an executable consumer implements the entire mathematics.
 
 ## Lean owns the mathematics and every other surface projects it
 
@@ -33,7 +33,7 @@ Changes to the mathematics, paper or kernel require the full checks in that setu
 | Rust kernel | Shared types and implemented finite-distribution calculations |
 | Planned SDKs and integrations | Language interfaces and renderers over one Rust facade; nothing is implemented, and each folder holds only a note on what it will be |
 
-Research kernels use `kernel/` directly. The planned language interfaces share one Rust facade, and renderers read the scene records it produces. The [library design](docs/library-design.md) owns that arrangement, the five picture primitives and the prerequisites for SDKs, portable contracts and GPU work.
+Research kernels use `kernel/` directly. The planned language interfaces will share one Rust facade, and renderers will read the scene records it produces. The [library design](docs/library-design.md) owns that arrangement, the five picture primitives and the prerequisites for SDKs, portable contracts and GPU work.
 
 ## Many results are proved and three groups remain open
 

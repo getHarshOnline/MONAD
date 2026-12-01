@@ -1,1 +1,1 @@
-MLX implementations of a defined compressed update rule. Nothing is implemented in this folder yet; the [library design](../../../docs/library-design.md) gives the plan and its prerequisites.
+MLX kernels for the compressed update rule, which wait until that rule is well posed. Nothing is implemented in this folder yet; the [library design](../../../docs/library-design.md) gives the plan and its prerequisites.

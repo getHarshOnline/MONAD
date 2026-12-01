@@ -21,13 +21,13 @@ Other tools will use one Rust facade, `monad-sdk`, directly or through a languag
 
 Each SDK is intended to become an independent repository. Its licence, notice and citation files arrive with its implementation. Directory names and the proposed Rust facade name reserve no package registry coordinates.
 
-Framework integrations depend on those interfaces. `integrations/torch/` supplies tensor wrappers over the Python SDK; `integrations/hf/` supplies model-side wrappers over it. `integrations/manim/` animates scene records using the Python SDK and an exactly pinned ManimCE release. The SDKs do not depend on these integrations.
+Framework integrations depend on those interfaces. `integrations/torch/` will supply tensor wrappers over the Python SDK; `integrations/hf/` will supply model-side wrappers over it. `integrations/manim/` will animate scene records using the Python SDK and an exactly pinned ManimCE release. The SDKs do not depend on these integrations.
 
 ## Pictures read the same scene records
 
-The Rust facade's headless compiler will emit typed scene records with stable cell identities and step traces for refinement, splits, merges and transport. Manim animations, React views and browser computations use that shared representation. Renderers read records; they originate no mathematical facts. TikZ remains the source of the paper's figures, and exploratory notebooks in `notebooks/` illustrate results rather than establish them.
+The Rust facade's headless compiler will emit typed scene records with stable cell identities and step traces for refinement, splits, merges and transport. Manim animations, React views and browser computations will use that shared representation. Renderers will only read records, so every mathematical fact a picture shows will come from a record. TikZ remains the source of the paper's figures, and exploratory notebooks in `notebooks/` illustrate results rather than establish them.
 
-The five picture primitives express the following mathematical content. A scene must identify the definitions, assumptions or result it illustrates; an animation does not prove a programme-level claim.
+The five picture primitives express the following mathematical content. A scene must identify the definitions, assumptions or result it illustrates, and an animation does not prove a programme-level claim.
 
 | Primitive | What it shows |
 | --- | --- |
@@ -37,7 +37,7 @@ The five picture primitives express the following mathematical content. A scene 
 | Path pair | Trajectory-sensitive relevance: two paths with the same endpoint can carry different relevance. |
 | No-go forcing | The compression obstruction: under the separating-extension assumptions, each proposed merge fails until the summary is injective. |
 
-The scene contract must be available to its renderer before implementation. Calibration renders are internal evidence; publishing them is a separate decision. Causality's Manim animations, planned widgets and site imagery share this picture vocabulary. A shared visual language keeps the illustrated relationships consistent; each use still identifies the mathematics it actually illustrates.
+The scene contract must be available to its renderer before implementation. Calibration renders stay internal; publishing them is a separate decision. Causality's Manim animations, planned widgets and site imagery share this picture vocabulary. A shared visual language keeps the illustrated relationships consistent, and each use still identifies the mathematics it actually illustrates.
 
 ## Portable contracts wait for a second language
 
@@ -53,6 +53,6 @@ SIMD and GPU work starts only after a well-posed compressed update rule exists w
 
 ## What starts implementation and release
 
-The finite observer profile is accepted as 0.2, with the detectability threshold and the interpretation of intervention influence still open. Acceptance does not supply an implemented SDK, symbol map or conformance suite. Those remain planned work; a second language's actual need comes before bundle machinery. A defined scene contract comes before renderers, and the update-rule condition above comes before acceleration. These conditions do not resume the paused calibration or further proving.
+The finite observer profile is accepted as 0.2; the detectability threshold and the interpretation of intervention influence are the questions in front of it. The SDK, symbol map and conformance suite are planned work, and a second language's actual need comes before bundle machinery. A defined scene contract comes before renderers, and the update-rule condition above comes before acceleration. Meeting these conditions leaves calibration and further proving paused.
 
-Package names and registry coordinates still need a decision and an availability check at that time. Publication posture also remains a separate decision; the bill of materials and publication quickstart follow it. The existing [notice](../NOTICE) states current attribution, and the [contributing guide](../CONTRIBUTING.md) and [contributor agreement](../CLA.md) state the contribution terms. This design specifies where future code belongs and what it must preserve; it does not announce a package or a release.
+Package names and registry coordinates still need a decision and an availability check at that time. Publication posture also remains a separate decision; the bill of materials and publication quickstart follow it. The existing [notice](../NOTICE) states current attribution, and the [contributing guide](../CONTRIBUTING.md) and [contributor agreement](../CLA.md) state the contribution terms. This design specifies where future code belongs and what it must preserve.

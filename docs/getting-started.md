@@ -42,7 +42,7 @@ Install a TeX distribution with `pdflatex` and `bibtex`, plus Make and Bash. Ins
 
 `make examples` runs the [Rust calculation](../kernel/examples/first_use.rs) and the [Lean reading example](../formal/examples/ReadExample.lean). Use `make example-rust` or `make example-lean` for just one. The Lean target builds the pinned library first.
 
-`make check-formal` builds Lean and runs the strict correspondence checker. It returns failure while the three registered obligation groups remain open; the target does not turn that refusal into success. `make check-formal-partial` runs the same build and the explicitly partial check. The individual commands and their meanings follow below.
+`make check-formal` builds Lean and runs the strict correspondence checker. It fails while the three registered obligation groups are open, and the target does not turn that failure into success. `make check-formal-partial` runs the same build and the explicitly partial check. The individual commands and their meanings follow below.
 
 `make check-protos` requires `protoc` and sibling source checkouts named MUON, HENA, Q-MUON and Q-HENA, and, when `MONAD_PRIVATE_CONSUMERS` names it, another consumer's checkout. Set that variable to a comma-separated list of sibling checkout names; the script's `--help` explains it. It compiles each header separately, including imports, and writes descriptors and compiler dependency files under the ignored `target/proto-checks/` directory. Override `SIBLING_ROOT` if those checkouts are elsewhere, or `PROTOC` to select the compiler executable. Missing source directories fail before compilation.
 
@@ -88,7 +88,7 @@ The strict check runs the same checks and also fails while source-declared oblig
 (cd formal && python3 -m unittest -v test_correspondence)
 ```
 
-These tests check the checker’s behavior. Reviewing a paper statement still requires comparing its exact hypotheses and conclusion with Lean.
+These tests check the checker’s behaviour. Reviewing a paper statement still requires comparing its exact hypotheses and conclusion with Lean.
 
 :::
 
